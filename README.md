@@ -106,31 +106,64 @@ La partita termina con una sconfitta se tutti i naufraghi muoiono oppure se vien
 
 ## Struttura del progetto
 
-```text
-tipi.h
+# Progetto: sopravvivenza sull'isola (C99)
 
-utils.h
-utils.c
+Legenda livelli:
+- **S** = sufficiente (da fare subito)
+- **B** = buono (da aggiungere dopo)
+- **O** = ottimo (rifiniture finali)
 
-squadra.h
-squadra.c
+## File del progetto
 
-mappa.h
-mappa.c
+### `tipi.h` — S
+Definizioni condivise da tutti i moduli: enum (terreni, stato della casella, esiti), struct (Naufrago, Magazzino, Casella, Mappa, Partita) e costanti (mappa 9x9, 30 giorni, 8 passi, salute max 10). Solo definizioni, nessuna funzione. Si scrive per primo e tutti e tre insieme.
 
-spedizione.h
-spedizione.c
+### `utils.h` / `utils.c` — S
+Funzioni di supporto usate ovunque: tiro del dado a 6 facce, inizializzazione di `srand`, lettura validata di numeri, caratteri e Si/No, pulizia dello schermo. Si fa subito perché sblocca gli altri moduli.
+- B: rafforzare la gestione degli input non validi.
 
-luoghi.h
-luoghi.c
+### `squadra.h` / `squadra.c` — S (O per la lista)
+Gestione dei naufraghi: aggiunta con numero univoco che non si riusa, rimozione dei morti, ricerca per numero, conteggio dei vivi, scelta di un naufrago con almeno 3 salute.
+- O: la squadra deve essere una lista dinamica (malloc/free).
 
-faro.h
-faro.c
+### `mappa.h` / `mappa.c` — S
+Generazione della mappa 9x9 (bordo di Spiaggia, Accampamento al centro, terreni interni con dado, Relitto e Faro sul bordo, Grotta e Tana a distanza di almeno 3, Sorgente forzata), stampa con `#` e legenda, rivelazione e visita delle caselle.
+- B: terreno Sentiero con rivelazione a catena dei sentieri collegati.
 
-partita.h
-partita.c
+### `spedizione.h` / `spedizione.c` — S
+Spedizione di un naufrago: movimento con `w a s d r`, massimo 8 passi, stampa della mappa a ogni passo, eventi di Spiaggia, Foresta, Palude, Collina e Sorgente, combattimento, rientro al campo.
+- B: Sentiero.
 
-menu.h
-menu.c
+### `luoghi.h` / `luoghi.c` — S
+Luoghi speciali: Relitto (Olio), Tana del Giaguaro (Chiave), Grotta di Corallo (Lente, con Tribonacci) e messaggio "Avete tutto il necessario". Per il Faro servono tutti e tre gli oggetti, quindi vanno fatti tutti.
+- O: Tribonacci con funzione ricorsiva e parametro `profondita_abisso`.
 
-main.c
+### `faro.h` / `faro.c` — S
+Missione finale: controllo delle condizioni (tre oggetti e 10 Legna) e Mastermind (codice di 4 cifre da 1 a 9, 8 tentativi, indizi, messaggio "La ruggine resiste ancora."), vittoria o perdita della Legna.
+
+### `partita.h` / `partita.c` — S
+Cuore del gioco: nuova partita (4 naufraghi, magazzino iniziale, Giorno 1), menu dell'accampamento, raccolta, riposo, Sera (consumo di cibo e acqua, morte, avanzamento del giorno), game over e fine al giorno 30.
+- B: effetti serali di Rete per pesci e Cisterna, opzione Laboratorio nel menu.
+
+### `laboratorio.h` / `laboratorio.c` — B
+Costruzione di Corda, Infuso di erbe, Rete per pesci e Cisterna, con rifiuto e messaggio se le risorse non bastano.
+
+### `menu.h` / `menu.c` — S (B per il resto)
+Menu iniziale e messaggi di GAME OVER e vittoria.
+- S: solo Nuova partita ed Esci (con conferma).
+- B: Crediti, sequenza SOS per sbloccare Trucchi, menu Trucchi (salute, naufraghi, magazzino, mappa rivelata, missione finale).
+
+### `main.c` — S
+Poche righe: inizializza `srand` e chiama il menu iniziale.
+
+## Livelli in sintesi
+
+| Livello | Cosa si aggiunge |
+|---|---|
+| S | Partita, mappa con almeno 4 terreni interni, spedizioni, giorni e Sera, luoghi speciali, Faro |
+| B | Tutti i terreni (Sentiero), Laboratorio, Trucchi, SOS, crediti, input non validi gestiti |
+| O | Squadra con lista dinamica, Tribonacci ricorsivo, Doxygen completo, rifiniture |
+
+## Da consegnare
+- File `.zip` con codice sorgente C99, report (max 3 pagine) e documentazione Doxygen.
+- Riga di compilazione per GCC (o Makefile), ad esempio: `gcc -std=c99 -Wall -Wextra *.c -o gioco`.
