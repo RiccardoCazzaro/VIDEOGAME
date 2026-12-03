@@ -1,19 +1,26 @@
-• Progetto sufficiente, se permette di avviare una partita, genera la mappa con la spiaggia e
+• **Progetto sufficiente**  
+se permette di avviare una partita, genera la mappa con la spiaggia e
 almeno 4 tipologie di terreni interni e permette di muoversi con le spedizioni, gestisce
 il ciclo dei giorni, implementa almeno 2 dei 3 luoghi speciali, e la missione finale del
 Faro.
 
-• Progetto buono, se implementa il punto precedente, tutte le tipologie di terreni interni e
+• **Progetto buono**  
+Se implementa il punto precedente, tutte le tipologie di terreni interni e
 i luoghi speciali, il Laboratorio e il menu dei trucchi. Vanno gestiti anche casi speciali
 come l’inserimento di mosse o valori non validi.
 
-• Progetto ottimo, se implementa correttamente tutti i punti precedentemente indicati e tutti i
+• **Progetto ottimo**  
+se implementa correttamente tutti i punti precedentemente indicati e tutti i
 requisiti rimanenti riportati nella specifica. Inoltre, la squadra deve essere implementata
 mediante una lista dinamica (aggiunta di nuovi superstiti e rimozione dei naufraghi morti). La
 verifica della sequenza di Tribonacci deve essere implementata mediante una funzione ricorsiva.
 Infine, deve essere fornita una documentazione Doxygen esaustiva e completa del progetto.
-
-
+  
+**N.B. Le valutazioni terranno anche conto della qualita e correttezza dell’implementazione, come anche
+della completezza delle regole e dei vincoli di gioco.
+Importante: il progetto è di gruppo, ma la valutazione `e individuale: i componenti di un gruppo
+potrebbero ricevere un voto diverso.
+Tutti i membri del gruppo devono conoscere ogni riga del codice!**
 
 # Naufraghi dell'Isola Perduta
 
